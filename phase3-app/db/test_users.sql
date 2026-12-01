@@ -1,0 +1,23 @@
+-- =====================================================================
+-- test_users.sql  (Phase 3, test accounts for login)        OWNER: [name]
+-- TEMPLATE: write the INSERT statements yourselves.
+-- =====================================================================
+-- Needed: at least one user per application role, so you can demo both roles.
+--   role 'coord'  -> TSI coordinator (src/roles.js)
+--   role 'desk'   -> hold desk student worker
+-- The user.role column is varchar(8): check that your role names fit.
+--
+-- Make each password hash with the helper script (run on a machine with Node installed):
+--     node scripts/hash-password.js "a-throwaway-test-password"
+-- It prints a bcrypt hash; that hash goes in password_hash. NEVER store the plain password in the database.
+-- Use throwaway test passwords only (they will appear in your report and demo).
+--
+-- Things to decide:
+--   - Do coordinator/desk users need rows in the advisor or student tables? (Check the foreign keys.)
+--   - The existing Phase 2 users have placeholder hashes like 'hash_8f2a1c'. They cannot log in.
+--     Is that fine, or do you want to replace some of them with real hashes?
+--   - Where should these inserts live: data.sql, or this separate file? (The report must say how to load them.)
+--   - Keep the email addresses unique (user.email is UNIQUE).
+-- TODO: write the INSERT statements, then write down the test credentials where your team can find them
+--       (NOT in a committed file if they are real passwords).
+-- =====================================================================

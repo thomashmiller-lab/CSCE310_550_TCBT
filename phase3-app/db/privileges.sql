@@ -1,0 +1,46 @@
+-- =====================================================================
+-- privileges.sql  (Phase 3, Layer 1)            OWNER: [name]
+-- TEMPLATE: write the statements yourselves. The comments say WHAT is needed and what to look up.
+-- =====================================================================
+-- Goal: two restricted MySQL service accounts, each with the LEAST privilege that still works.
+--   1. app user     (used by appPool):    reads approved views, executes approved procedures
+--   2. report user  (used by reportPool): SELECT on the reporting view(s) only
+-- The backend must NEVER connect as root or as an account with broad privileges.
+--
+-- SECRETS: this file is committed to Git, so do NOT put real passwords here. Use an obvious
+-- placeholder (for example CHANGE_ME) and set the real password locally, then put the real value
+-- in your private .env file.
+--
+-- ---------------------------------------------------------------------
+-- STEP 1: create the two accounts
+--   Look up: CREATE USER ... IDENTIFIED BY ...
+--   Decide: which host should they be allowed to connect from? (Why not '%' if you can avoid it?)
+--   TODO: write the two CREATE USER statements.
+--
+-- STEP 2: grants for the app user. Work out the minimum from DB_CONTRACT.md and src/server.js:
+--   - which VIEW(S) does appPool read?            (look at the SELECT statements in src/server.js)
+--   - which PROCEDURES does appPool call?          (look at every CALL in src/auth.js and src/server.js)
+--   - does it need any privilege on a base table?  (the assignment says writes go through procedures)
+--   Look up: GRANT SELECT ON ... ; GRANT EXECUTE ON PROCEDURE ... ;
+--   Think: if procedures run with the DEFINER's rights (SQL SECURITY DEFINER), why can the app user
+--   still insert rows without having INSERT on the tables?
+--   TODO: write the grants.
+--
+-- STEP 3: grants for the report user (SELECT on the reporting view(s) only, nothing else).
+--   TODO: write the grant(s).
+--
+-- STEP 4: check your work
+--   Look up: SHOW GRANTS FOR ...
+--   TODO: save the output of SHOW GRANTS for both accounts (needed in the report).
+--
+-- STEP 5: in the report, explain for EACH account why its privileges are sufficient but not
+--   broader than necessary (least privilege). Write this in your own words.
+--
+-- =====================================================================
+-- DIRECT-DATABASE DENIAL DEMO (required evidence)
+-- Log in to MySQL directly AS THE APP USER (for example with the mysql command line) and show:
+--   [ ] a direct SELECT on a base table is denied      (take a screenshot of the error)
+--   [ ] a direct DELETE on a base table is denied      (take a screenshot of the error)
+-- Also useful to show: the same user CAN select from an approved view and CAN call an approved procedure.
+-- TODO: write the exact statements you ran below, as comments, so the demo is repeatable.
+-- =====================================================================
