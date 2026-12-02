@@ -11,8 +11,8 @@ Split by workstream so each person can explain their own piece at the individual
 | Person | Workstream | Files and tasks |
 |---|---|---|
 | Procedures and app: [Ethan] | Stored procedures (DONE), then running the app | Run the app against the procedures, click through both roles, trigger the three error cases (foreign key, unique, trigger rule), capture the app-layer evidence (allowed call, direct unauthorized call returning 403, application log) |
-| Security: [name] | Database access and least privilege | `db/privileges.sql`, `db/test_users.sql`; then the denied direct SELECT and DELETE demo and the `SHOW GRANTS` output |
-| Performance and docs: [name] | Independent of the app | Benchmark database, two `EXPLAIN ANALYZE` experiments (`performance/analysis_template.md`), updated ER diagram and schema documentation |
+| Security: [Jackson] | Database access and least privilege | `db/privileges.sql`, `db/test_users.sql`; then the denied direct SELECT and DELETE demo and the `SHOW GRANTS` output |
+| Performance and docs: [Thomas] | Independent of the app | Benchmark database, two `EXPLAIN ANALYZE` experiments (`performance/analysis_template.md`), updated ER diagram and schema documentation |
 
 Notes
 - The app cannot start until the Security person has created the two service accounts and one test user, so that is the first thing to finish.
@@ -25,8 +25,8 @@ Notes
 ## Order of work
 1. [ ] Load schema, data, views, triggers, audit, and the Phase 2 procedure into a fresh database
 2. [x] `db/procedures.sql`: the five procedures (written)
-3. [ ] `db/privileges.sql`: create the two service accounts and grants (Security)
-4. [ ] `db/test_users.sql`: add test users with real bcrypt hashes, roles `coord` and `desk` (Security)
+3. [x] `db/privileges.sql`: create the two service accounts and grants (Security)
+4. [x] `db/test_users.sql`: add test users with real bcrypt hashes, roles `coord` and `desk` (Security)
 5. [ ] Copy `.env.example` to `.env`, fill in the service-account credentials, `npm install`, `npm start`
 6. [ ] Log in as each role and click through every feature; note anything that breaks
 7. [ ] Trigger the three error cases and take screenshots (foreign key, unique, trigger rule)
